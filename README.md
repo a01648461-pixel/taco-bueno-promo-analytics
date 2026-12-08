@@ -132,3 +132,10 @@ and revenue uses `line_revenue`; the item-level discount dependency results shou
 - Delivery items show 95–98% discount dependency; Steak Soft Taco 53%; sides 21–35%.
 - Highest discount ROI: Steak Soft Taco (~$11 revenue per $1 discount) → scale up.
 - Lowest: Diced Chicken (1 lb) (~$2) and Brisket side (~$6) → candidates to kill.
+
+## Metric view
+`src/metric_views/promo_metrics.sql` creates `workspace.taco_bueno.promo_metrics`, a Unity Catalog
+metric view that defines the project KPIs once (Revenue, Discount Spend, Revenue per Discount Dollar,
+Discount Dependency Pct, Promo Order Share Pct) by menu item, channel, store, month, day and hour.
+It reads from `st_sales_cleaned`, so it updates with every pipeline run, and it can be used directly
+in AI/BI dashboards and Genie. Run it in the SQL Editor after the pipeline has run.
